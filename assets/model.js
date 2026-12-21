@@ -12,6 +12,10 @@
   var rand = function (a, b) { return a + Math.random() * (b - a); };
   var el = function (t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   var html = function (t, a, p) { var e = document.createElement(t); for (var k in a) { if (k === 'text') e.textContent = a[k]; else e.setAttribute(k, a[k]); } if (p) p.appendChild(e); return e; };
+  /* a Nerd-mode tag longer than 10 characters wraps at the space nearest its middle, so it never runs under the next box */
+  var tagLines = function (s) { if (s.length <= 10 || s.indexOf(' ') < 0) return [s]; var best = -1; for (var i = 0; i < s.length; i++) if (s[i] === ' ' && (best < 0 || Math.abs(i - s.length / 2) < Math.abs(best - s.length / 2))) best = i; return [s.slice(0, best), s.slice(best + 1)]; };
+  /* Zenodo-style two-part DOI badge; the concept DOI always resolves to the newest archived version */
+  var doiBadge = function (p, doi) { var a = document.createElement('a'); a.className = 'doi'; a.href = 'https://doi.org/' + doi; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'DOI ' + doi + ' on Zenodo'); var k = document.createElement('span'); k.textContent = 'DOI'; var v = document.createElement('span'); v.textContent = doi; a.appendChild(k); a.appendChild(v); p.appendChild(a); return a; };
   var txt = function (p, cls, s, x, y, anchor) { var t = el('text', { 'class': cls, x: x || 0, y: y || 0 }, p); t.textContent = s; if (anchor) t.setAttribute('text-anchor', anchor); return t; };
 
   var F = PF.factors, mode = /[?&]nerd/.test(location.search) ? 'nerd' : 'plain';
@@ -69,6 +73,11 @@
     if (also && also.length) { html('p', { 'class': 'pk', text: 'Also counts here' }, b); var u2 = html('ul', {}, b); also.forEach(function (t) { html('li', { text: t }, u2); }); }
     if (url) { var ext = /^https?:/.test(url); var a = html('a', { 'class': 'plink', href: url, text: urlLabel + (ext ? ' \u2197' : '') }, b); if (ext) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); } }
     else if (soon) html('span', { 'class': 'soon', text: soon }, b);
+    if (n.type === 'ind' && (n.d.doi || n.d.code)) {
+      var rr = html('div', { 'class': 'prefs' }, b);
+      if (n.d.doi) doiBadge(rr, n.d.doi);
+      if (n.d.code) { var sc = html('a', { 'class': 'pcode', href: n.d.code, target: '_blank', rel: 'noopener', text: 'Source code \u2197' }, rr); }
+    }
     toyLinks(b, toys, n.type === 'ind' ? 'Play with it' : 'Toys from this factor');
   }
   function placePop(n) {
@@ -130,8 +139,8 @@
     html('a', { 'class': 'btn alt', href: (PF.links && PF.links.resume) || '#', target: '_blank', rel: 'noopener', text: 'Resume ↗' }, acts);
 
     /* layout: on desktop the drawing takes the exact shape of the window */
-    var SP = 78, HW = 36, HH = 25, GAP = 18, ROW = 88, H; /* ROW: the second row of projects on a phone sits low enough to clear the Nerd-mode method tags under the first row */
-    var blockH = F.map(function (f) { return MOBILE ? (f.ind.length > 3 ? 286 : 196) : 0; });
+    var SP = 78, HW = 36, HH = 25, GAP = 18, ROW = 102, H; /* ROW: the second row of projects on a phone sits low enough to clear the Nerd-mode method tags (up to two lines) under the first row */
+    var blockH = F.map(function (f) { return MOBILE ? (f.ind.length > 3 ? 300 : 196) : 0; });
     if (MOBILE) { H = 300; blockH.forEach(function (b) { H += b; }); H += 40; }
     else { var cw = canvas.clientWidth || window.innerWidth, ch = canvas.clientHeight || (window.innerHeight - 120); H = clamp(Math.round(W * ch / cw), 540, 1100); }
     build.H = H;
@@ -202,14 +211,14 @@
         g.setAttribute('aria-label', n.c.title + ', background');
       } else if (n.type === 'factor') {
         el('ellipse', { 'class': 'reg', rx: n.rx, ry: n.ry }, p); el('ellipse', { 'class': 'main', rx: n.rx, ry: n.ry }, p);
-        txt(p, 'lbl', n.name, 0, 0); (MOBILE && n.cx) ? (txt(p, 'sym nd', F[n.f].ind.length + ' indicators', 0, 14), txt(p, 'sym nd', n.cx + ' cross-loaded', 0, 27)) : txt(p, 'sym nd', F[n.f].ind.length + ' indicators' + (n.cx ? ' · ' + n.cx + ' cross-loaded' : ''), 0, 16);
+        txt(p, (MOBILE && n.cx) ? 'lbl up' : 'lbl', n.name, 0, 0); (MOBILE && n.cx) ? (txt(p, 'sym nd', F[n.f].ind.length + ' indicators', 0, 10), txt(p, 'sym nd', n.cx + ' cross-loaded', 0, 22)) : txt(p, 'sym nd', F[n.f].ind.length + ' indicators' + (n.cx ? ' · ' + n.cx + ' cross-loaded' : ''), 0, 16);
         g.setAttribute('aria-label', n.name + ', a factor of my work');
       } else {
         n.plate = el('rect', { 'class': 'plate', x: -n.hw, y: -n.hh, width: n.hw * 2, height: n.hh * 2 }, p);
         var r = el('rect', { 'class': 'main', x: -n.hw, y: -n.hh, width: n.hw * 2, height: n.hh * 2 }, p); r.setAttribute('fill', 'url(#ht' + n.f + ')');
         if (n.other >= 0) { var fs = 20; el('polygon', { 'class': 'flag', points: (n.hw - fs) + ',' + (-n.hh) + ' ' + n.hw + ',' + (-n.hh) + ' ' + n.hw + ',' + (-n.hh + fs), fill: 'url(#ht' + n.other + ')' }, p); }
         txt(p, 'l1', n.d.n[0], 0, -6); txt(p, 'l2', n.d.n[1], 0, 9);
-        if (n.d.tag) txt(p, 'tag nd', n.d.tag, 0, n.hh + 15);
+        if (n.d.tag) tagLines(n.d.tag).forEach(function (s, i) { txt(p, 'tag nd', s, 0, n.hh + 15 + i * 12); });
         var hasToy = PF.toys.some(function (t) { return t.from[0] === n.d.id; });
         if (hasToy) { var bg = el('g', { 'class': 'badge', transform: 'translate(' + (-n.hw + 1) + ' ' + (-n.hh + 1) + ')' }, p); el('circle', { r: 10 }, bg); el('path', { d: 'M-3 -5L5 0L-3 5Z' }, bg); }
         g.setAttribute('aria-label', n.name + ', evidence for ' + F[n.f].name + (hasToy ? '. Has a toy to play with.' : ''));
@@ -491,9 +500,11 @@
     F.forEach(function (f) {
       var rows = f.ind.map(function (d) {
         var links = []; if (d.url) links.push([d.urlLabel || 'Open', d.url]);
+        if (d.app && PF.apps[d.app]) links.push(['Open the app', PF.apps[d.app]]);
+        if (d.code) links.push(['Source code', d.code]);
         PF.toys.forEach(function (t) { if (t.from[0] === d.id) links.push(['Play: ' + t.title, t.file]); });
         var ce = CROSS.filter(function (c) { return c.d === d; })[0];
-        return { name: d.title, status: d.status, line: d.line || d.plain, also: ce ? 'Also counts toward ' + F[ce.other].name : '', links: links };
+        return { name: d.title, status: d.status, line: d.line || d.plain, also: ce ? 'Also counts toward ' + F[ce.other].name : '', links: links, doi: d.doi };
       });
       (f.more || []).forEach(function (m) { rows.push({ name: m.title, status: 'Design portfolio', line: m.line || m.desc, links: [['See the project', m.url]] }); });
       secs.push({ id: f.key, name: f.name, col: f.col, desc: f.desc, rows: rows });
@@ -511,6 +522,7 @@
         var p = html('p', { 'class': 'ld', text: r.line }, li); if (r.also) html('small', { text: r.also }, p);
         var la = html('div', { 'class': 'la' }, li);
         r.links.forEach(function (l) { var a = html('a', { href: l[1], text: l[0] + (ext(l[1]) ? ' \u2197' : '') }, la); if (ext(l[1])) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); } });
+        if (r.doi) doiBadge(la, r.doi);
       });
     });
   })();

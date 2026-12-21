@@ -44,6 +44,8 @@ a{color:var(--fg);text-decoration-thickness:2px;text-underline-offset:3px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;font-weight:600;font-stretch:90%}
 .legend span{display:inline-flex;align-items:center;gap:7px}.legend svg{flex:none}
 .stage[data-mode="plain"] .nd{display:none}.stage[data-mode="nerd"] .pl{display:none}
+/* on a phone a cross-loaded factor carries two Nerd lines, so its name lifts to keep both inside the oval */
+.stage[data-mode="nerd"] .lbl.up{transform:translateY(-6px)}
 .stage[data-mode="nerd"] .factor .lbl{transform:translateY(-9px)}
 .bigword{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;pointer-events:none;overflow:hidden}
 .bigword span{display:inline-block;font-weight:900;line-height:.85;color:var(--wc);opacity:.4;white-space:nowrap;letter-spacing:-.02em;transition:opacity .15s}
@@ -97,6 +99,16 @@ a{color:var(--fg);text-decoration-thickness:2px;text-underline-offset:3px}
 .pmeta{font-family:'Red Hat Mono',monospace;font-size:12px;margin-top:8px!important}
 .pbody ul{margin:6px 0 0;padding-left:18px}
 .plink{margin-top:12px}
+/* DOI badge (Zenodo style: grey key, ink value) and the source-code link under a tool's card */
+.prefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.pcode{font-weight:700;font-size:14px}
+a.doi{display:inline-flex;align-items:stretch;border:2px solid #12141C;font-family:'Red Hat Mono',monospace;font-size:11.5px;line-height:1;text-decoration:none;color:#12141C;min-height:26px}
+a.doi span{display:inline-flex;align-items:center;padding:4px 6px}
+a.doi span:first-child{background:#12141C;color:#F8F9FC;font-weight:500;letter-spacing:.04em}
+a.doi span:last-child{background:#F8F9FC}
+a.doi:hover span:last-child,a.doi:focus-visible span:last-child{background:var(--c,#FFE14A)}
+a.doi:focus-visible{outline:3px solid #12141C;outline-offset:2px}
+.lrow .la a.doi{min-height:24px;margin-top:6px;font-weight:500;font-size:10.5px}.lrow .la a.doi span{padding:3px 5px}
 .soon{display:inline-block;margin-top:12px;font-weight:600;padding:8px 14px;border:2.5px dashed #12141C;color:#4A505D;min-height:40px}
 .pk{margin:12px 0 0!important;font-weight:800;font-stretch:85%;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#4A505D}
 .ptoy{display:block;margin-top:6px;padding:8px 12px;border:2.5px solid #12141C;background:#F8F9FC;color:#12141C;text-decoration:none;min-height:44px}
@@ -159,7 +171,7 @@ footer.site a{color:var(--muted);padding:6px 0;min-height:40px;display:inline-fl
 .lsec header h3{margin:0 0 8px;font-size:24px;font-weight:800;font-stretch:85%;line-height:1.1;display:flex;align-items:center;gap:12px}
 .lsec header p{margin:0;color:var(--muted);font-size:15px;max-width:30ch}
 .lrows{list-style:none;margin:0;padding:0}
-.lrow{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,180px);gap:4px 24px;align-items:start;padding:14px 12px;margin:0 -12px;border-bottom:2px dotted #B9BDC9}
+.lrow{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,196px);gap:4px 24px;align-items:start;padding:14px 12px;margin:0 -12px;border-bottom:2px dotted #B9BDC9}
 .lrow:last-child{border-bottom:0}
 .lrow:hover,.lrow:focus-within{background:color-mix(in srgb,var(--c) 24%,transparent)}
 .lrow .lt b{display:block;font-weight:800;font-stretch:90%;font-size:16.5px;line-height:1.25}
@@ -247,7 +259,7 @@ p,li,.lede{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 
 /* the footer spans the full width and hangs from the same lines as the list above it: the photo in the factor column, the bio on the project-title line (350px at 1366 wide), the links on the actions column */
 footer.foot{margin-top:16px;border-top:3px solid var(--fg);background:var(--sheet);color:var(--ink)}
-.foot-in{--z:1.395;--ox:-15.1;--oy:-42.1;--mz:1;--mox:0.8;--moy:-38.1;display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr) minmax(0,180px);gap:28px 44px;align-items:start;padding:40px max(var(--m),env(safe-area-inset-right,0px)) 40px max(var(--m),env(safe-area-inset-left,0px))}
+.foot-in{--z:1.395;--ox:-15.1;--oy:-42.1;--mz:1;--mox:0.8;--moy:-38.1;display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr) minmax(0,196px);gap:28px 44px;align-items:start;padding:40px max(var(--m),env(safe-area-inset-right,0px)) 40px max(var(--m),env(safe-area-inset-left,0px))}
 .foot-in figure{position:relative;width:253px;max-width:100%;margin:0 7px 7px 0;border:3px solid var(--fg);box-shadow:7px 7px 0 var(--shadow);aspect-ratio:4/5;background:#2a2320;overflow:hidden}
 .foot-in picture{display:contents}
 /* the photo is placed by three numbers so it can be tuned: --z is its width as a multiple of the frame, --ox and --oy move it in % of the frame (?adjust on the page turns on the tuner) */

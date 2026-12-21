@@ -44,7 +44,8 @@ input[type=range]{width:100%;accent-color:var(--ink);margin:2px 0;min-height:24p
 .btn:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (pointer:coarse){.btn{min-height:44px}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+.two.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:720px){.two,.two.wide{grid-template-columns:minmax(0,1fr)}}
 .panel{border:2.5px solid var(--line);background:var(--sheet)}
 .panel h2{margin:0;padding:5px 10px;font-weight:900;font-stretch:85%;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;border-bottom:2.5px solid var(--line);background:var(--wash)}
 svg{display:block;width:100%;height:auto}
@@ -83,7 +84,7 @@ svg text{font-family:'Archivo',sans-serif;fill:var(--ink)}
         <div class="lab">Run<div class="seg"><button class="btn go" id="bRun">Resample 100 times</button></div></div>
       </div>
       <div class="prog" aria-hidden="true"><i id="pg"></i></div>
-      <div class="two" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+      <div class="two wide">
         <div class="panel"><h2>Edge weights and their ranges</h2><svg id="chE" viewBox="0 0 520 100" role="img" aria-label="Estimated edge weights with bootstrap ranges and true values"></svg></div>
         <div class="panel"><h2>Who is most central?</h2><svg id="chC" viewBox="0 0 310 260" role="img" aria-label="How often each node was the most central across resamples"></svg></div>
       </div>
@@ -160,7 +161,7 @@ function strength(pc){return pc.map(function(r){return r.reduce(function(s,v){re
     var rows=[];for(var i=0;i<CP;i++)for(var j=i+1;j<CP;j++){var vals=B.map(function(m){return m[i][j];}),inc=vals.filter(function(v){return v!==0;}).length/vals.length,tv=truth[key(i,j)]||0;
       if(est[i][j]!==0||tv!==0||inc>=.2)rows.push({i:i,j:j,e:est[i][j],lo:pctl(vals,.025),hi:pctl(vals,.975),t:tv,inc:inc});}
     rows.sort(function(a,b){return Math.abs(b.e)-Math.abs(a.e)||Math.abs(b.t)-Math.abs(a.t);});
-    var svg=$('#chE'),rh=19,top=34,Hh=top+rows.length*rh+24;svg.setAttribute('viewBox','0 0 520 '+Hh);svg.textContent='';
+    var svg=$('#chE'),rh=Math.max(19,Math.ceil(15*520/(svg.clientWidth||520))),top=34,Hh=top+rows.length*rh+24;svg.setAttribute('viewBox','0 0 520 '+Hh);svg.textContent='';
     var X=function(v){return 270+clamp(v,-.6,.6)*380;};
     T(svg,'weaker',X(-.3),16,{'text-anchor':'middle','font-weight':'700','style':'fill:var(--muted)'});
     S('line',{x1:X(0),y1:top-6,x2:X(0),y2:Hh-20,'stroke-width':2,'stroke-dasharray':'4 4'},svg).style.stroke='var(--muted)';
