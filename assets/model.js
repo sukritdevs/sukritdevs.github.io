@@ -12,8 +12,8 @@
   var rand = function (a, b) { return a + Math.random() * (b - a); };
   var el = function (t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   var html = function (t, a, p) { var e = document.createElement(t); for (var k in a) { if (k === 'text') e.textContent = a[k]; else e.setAttribute(k, a[k]); } if (p) p.appendChild(e); return e; };
-  /* a Nerd-mode tag longer than 10 characters wraps at the space nearest its middle, so it never runs under the next box */
-  var tagLines = function (s) { if (s.length <= 10 || s.indexOf(' ') < 0) return [s]; var best = -1; for (var i = 0; i < s.length; i++) if (s[i] === ' ' && (best < 0 || Math.abs(i - s.length / 2) < Math.abs(best - s.length / 2))) best = i; return [s.slice(0, best), s.slice(best + 1)]; };
+  /* a Nerd-mode tag given as a list is one package per line; a string longer than 10 characters wraps at the space nearest its middle, so it never runs under the next box */
+  var tagLines = function (s) { if (Array.isArray(s)) return s; if (s.length <= 10 || s.indexOf(' ') < 0) return [s]; var best = -1; for (var i = 0; i < s.length; i++) if (s[i] === ' ' && (best < 0 || Math.abs(i - s.length / 2) < Math.abs(best - s.length / 2))) best = i; return [s.slice(0, best), s.slice(best + 1)]; };
   /* Zenodo-style two-part DOI badge; the concept DOI always resolves to the newest archived version */
   var doiBadge = function (p, doi) { var a = document.createElement('a'); a.className = 'doi'; a.href = 'https://doi.org/' + doi; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'DOI ' + doi + ' on Zenodo'); var k = document.createElement('span'); k.textContent = 'DOI'; var v = document.createElement('span'); v.textContent = doi; a.appendChild(k); a.appendChild(v); p.appendChild(a); return a; };
   var txt = function (p, cls, s, x, y, anchor) { var t = el('text', { 'class': cls, x: x || 0, y: y || 0 }, p); t.textContent = s; if (anchor) t.setAttribute('text-anchor', anchor); return t; };
@@ -50,7 +50,7 @@
     } else if (n.type === 'ind') {
       var d = n.d, f2 = F[n.f], ce = CROSS.filter(function (c) { return c.d === d; })[0];
       col = f2.col; coverText = f2.name; title = d.title; desc = nerd && d.nerd ? d.nerd : d.plain; role = d.role;
-      chips = [[d.status]]; if (nerd && d.tag) chips.push([d.tag, 'mono']);
+      chips = [[d.status]]; if (nerd && d.tag) chips.push([[].concat(d.tag).join(' \u00B7 '), 'mono']);
       if (ce) { note = 'Also counts toward ' + F[ce.other].name + ': ' + ce.label + '.'; noteCol = F[ce.other].col; }
       url = d.url; urlLabel = d.urlLabel || 'Open';
       if (d.app) { var au = PF.apps[d.app]; if (au) { url = au; urlLabel = 'Open the app'; } else { url = null; soon = 'Live app coming soon'; } }
@@ -139,8 +139,8 @@
     html('a', { 'class': 'btn alt', href: (PF.links && PF.links.resume) || '#', target: '_blank', rel: 'noopener', text: 'Resume ↗' }, acts);
 
     /* layout: on desktop the drawing takes the exact shape of the window */
-    var SP = 78, HW = 36, HH = 25, GAP = 18, ROW = 102, H; /* ROW: the second row of projects on a phone sits low enough to clear the Nerd-mode method tags (up to two lines) under the first row */
-    var blockH = F.map(function (f) { return MOBILE ? (f.ind.length > 3 ? 300 : 196) : 0; });
+    var SP = 78, HW = 36, HH = 25, GAP = 18, ROW = 114, H; /* ROW: the second row of projects on a phone sits low enough to clear the Nerd-mode package tags (up to three lines) under the first row */
+    var blockH = F.map(function (f) { return MOBILE ? (f.ind.length > 3 ? 326 : 208) : 0; });
     if (MOBILE) { H = 300; blockH.forEach(function (b) { H += b; }); H += 40; }
     else { var cw = canvas.clientWidth || window.innerWidth, ch = canvas.clientHeight || (window.innerHeight - 120); H = clamp(Math.round(W * ch / cw), 540, 1100); }
     build.H = H;
