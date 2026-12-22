@@ -104,7 +104,11 @@ window.PF = (function () {
         { id: 'helpDemo', n: ['Messy-data', 'screening'], title: 'Screening a messy dataset', status: 'Teaching material',
           role: 'I merged the files and wrote the screening report.',
           plain: 'Real survey data comes with problems nobody labelled. I merged two exports from one survey platform and wrote the screening report students never normally see: blank rows, repeat attempts, probable double submissions, scale totals wrongly set to zero, and two items scored in opposite directions in the two files. Every missing value gets a reason, so students learn to ask why a value is missing, not only how many.',
-          nerd: 'Python merge with row-level flags. Nothing deleted or imputed beyond blank rows. Missingness coded by reason, with planned missing data from a two-form design treated differently from dropout.', tag: 'Python', url: null }
+          nerd: 'Python merge with row-level flags. Nothing deleted or imputed beyond blank rows. Missingness coded by reason, with planned missing data from a two-form design treated differently from dropout.', tag: 'Python', url: null },
+        { id: 'dsemGuide', n: ['DSEM', 'guide'], title: 'Within, between and over time: an interactive tutorial on dynamic SEM', status: 'Teaching material',
+          role: 'Written with Vanshika Dhull. Every model was run in SEMpathy.',
+          plain: 'A scrolling guide to dynamic structural equation modelling, built on one invented diary study about reaching out for support. The charts change as you read, and a learner and a methods person talk through the confusing parts. Part 1 covers carry-over, separating differences between people from changes within a person, and why averages can mislead.',
+          nerd: 'Multilevel AR(1) and carry-over, person-mean centring and the between/within decomposition, Nickell\'s bias shown by simulation, and latent-mean centring in DSEM. Fitted with mlts through SEMpathy. Part 2 is coming soon.', tag: 'mlts', url: 'dsem/', urlLabel: 'Read Part 1' }
       ] }
   ];
 
@@ -128,7 +132,8 @@ window.PF = (function () {
     srm: 'An interactive class activity where the students\' own answers become the dataset.',
     adapt: 'Teaching mediation, moderation and SEM, and a 2026 guest lecture on the jamovi medmod module.',
     modDemo: 'An invented dataset with moderation effects planted, so students can check their answer.',
-    helpDemo: 'A screening report for a messy merged dataset, with a reason for every missing value.'
+    helpDemo: 'A screening report for a messy merged dataset, with a reason for every missing value.',
+    dsemGuide: 'An interactive tutorial on dynamic SEM, written with a co-author, where the charts change as you scroll.'
   };
   factors.forEach(function (f) { f.ind.forEach(function (d) { d.line = lines[d.id]; }); });
   factors[0].more[0].line = 'A visual identity for a platform that connects businesses with college students.';

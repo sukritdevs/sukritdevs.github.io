@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Within, between and over time, Part 1: an interactive tutorial on dynamic SEM | Sukrit’s Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Red+Hat+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/blog.css?v=1797956036">
+<link rel="stylesheet" href="assets/story.css?v=1797956036">
+<link rel="stylesheet" href="../assets/nav.css">
+<style>body.pf .stage{top:var(--bar);height:calc(100vh - var(--bar))}body.pf .hero{padding-top:44px}body.pf .progress{top:var(--bar)}@media (max-width:860px){body.pf .stage{height:calc(60vh - var(--bar))}}</style>
+</head>
+<body data-part="1" class="pf">
+<div class="progress"><i></i></div>
+<script src="../assets/content.js"></script>
+<script src="../assets/nav.js" data-base="../" data-page="guide"></script>
+<main id="top">
+  <div class="hero">
+    <p class="partlabel">Part 1 of 2 · Carry-over, centring and latent means</p>
+    <h1>Does reaching out help?<i></i></h1>
+    <p class="acad"><b>Within, between and over time: An interactive tutorial on dynamic structural equation modelling.</b> <span>Part 1: Carry-over, centring and latent means</span></p>
+    <p class="lede">An interactive guide to dynamic structural equation modelling (DSEM), built around one simulated diary study: 100 people, 60 evenings, two questions each evening. Part 1 goes from one person’s diary to the between/within split and latent means. Everything here was run through <a href="https://github.com/sukritdevs/SEMpathy">SEMpathy</a>, and Part 2 walks you through this worked example.</p>
+    <div class="byline" aria-label="Authors">
+      <div class="badge"><span class="av av-s big"><i>SB</i><img src="assets/people/sukrit.jpg" alt="" onerror="this.remove()"></span><div><b>Sukrit Bhatnagar</b><a class="mail" href="mailto:sukrit.bhatnagar@alumni.ashoka.edu.in">sukrit.bhatnagar@alumni.ashoka.edu.in</a></div></div>
+      <div class="badge"><span class="av av-v big"><i>VD</i><img src="assets/people/vanshika.jpg" alt="" onerror="this.remove()"></span><div><b>Vanshika Dhull</b><a class="mail" href="mailto:vanshika.dhull@alumni.ashoka.edu.in">vanshika.dhull@alumni.ashoka.edu.in</a></div></div>
+    </div>
+    <section class="sheet contents" aria-label="Contents">
+      <div class="strip"><h2>Contents</h2><span>Simulated data</span><span>Fitted in SEMpathy</span></div>
+      <div class="tocpart"><h3 class="here"><a href="index.html">Part 1 of 2</a><span>Carry-over, centring and latent means</span></h3>
+      <ol style="counter-reset:ch 0">
+        <li><a href="#c01"><b>Paradox?</b><span>Do people who reach out feel worse?</span></a></li>
+        <li><a href="#c02"><b>One person, sixty evenings</b><span>One person over time</span></a></li>
+        <li><a href="#c03"><b>How long distress lingers</b><span>Carry-over</span></a></li>
+        <li><a href="#c04"><b>Two questions in one dataset</b><span>Between and within</span></a></li>
+        <li><a href="#c05"><b>When the average misleads</b><span>Latent means</span></a></li>
+      </ol></div>
+      <div class="tocpart soon"><h3><a class="off">Part 2 of 2</a><span>Dynamics and estimation</span><em class="soonpill">Coming soon</em></h3>
+      <ol style="counter-reset:ch 5">
+        <li><a class="off" aria-disabled="true"><b>People differ in their dynamics</b><span>Random effects</span></a></li>
+        <li><a class="off" aria-disabled="true"><b>What follows what</b><span>Two variables</span></a></li>
+        <li><a class="off" aria-disabled="true"><b>How the model is estimated</b><span>Estimation</span></a></li>
+        <li><a class="off" aria-disabled="true"><b>Convergence and recovering the truth</b><span>Checking</span></a></li>
+        <li><a class="off" aria-disabled="true"><b>DSEM and the RI-CLPM</b><span>Panel data</span></a></li>
+        <li><a class="off" aria-disabled="true"><b>Running it yourself</b><span>In SEMpathy</span></a></li>
+      </ol></div>
+    </section>
+    <p class="start">Scroll to start ↓</p>
+  </div>
+<section class="ch" id="c01">
+  <div class="ch-head"><div class="num">Chapter 1 · Do people who reach out feel worse?</div><h2>Paradox?</h2></div>
+  <div class="scrolly"><div class="stage"></div><div class="steps"></div></div>
+
+</section>
+<section class="ch" id="c02">
+  <div class="ch-head"><div class="num">Chapter 2 · One person over time</div><h2>One person, sixty evenings</h2></div>
+  <div class="scrolly"><div class="stage"></div><div class="steps"></div></div>
+  <div class="deep"><div class="deeplabel">In more detail</div>
+    <details><summary>Long and wide data</summary><div><div id="s02"><p class="loading">Loading…</p></div></div></details>
+    <details><summary>Shuffling, and a permutation test</summary><div><div id="s07"><p class="loading">Loading…</p></div></div></details>
+  </div>
+</section>
+<section class="ch" id="c03">
+  <div class="ch-head"><div class="num">Chapter 3 · Carry-over</div><h2>How long distress lingers</h2></div>
+  <div class="scrolly"><div class="stage"></div><div class="steps"></div></div>
+  <div class="deep"><div class="deeplabel">In more detail</div>
+    <details><summary>Inertia in detail: half-life and variance</summary><div><div id="s08"><p class="loading">Loading…</p></div></div></details>
+  </div>
+</section>
+<section class="ch" id="c04">
+  <div class="ch-head"><div class="num">Chapter 4 · Between and within</div><h2>Two questions in one dataset</h2></div>
+  <div class="scrolly"><div class="stage"></div><div class="steps"></div></div>
+  <div class="deep"><div class="deeplabel">In more detail</div>
+    <details><summary>Between, within and pooled: the exact decomposition</summary><div><div id="s09"><p class="loading">Loading…</p></div></div></details>
+    <details><summary>Centring, step by step</summary><div><div id="s10"><p class="loading">Loading…</p></div></div></details>
+  </div>
+</section>
+<section class="ch" id="c05">
+  <div class="ch-head"><div class="num">Chapter 5 · Latent means</div><h2>When the average misleads</h2></div>
+  <div class="scrolly"><div class="stage"></div><div class="steps"></div></div>
+  <div class="deep"><div class="deeplabel">In more detail</div>
+    <details><summary>Nickell’s bias, simulated live</summary><div><div id="s11"><p class="loading">Loading…</p></div></div></details>
+  </div>
+</section>
+  <section class="recap" id="recap">
+    <div id="recap-body"></div>
+    <div class="deep" style="padding:0;margin-top:30px"><div class="deeplabel">Sources</div>
+    <details><summary>References and further reading</summary><div><div id="s28"></div></div></details>
+    </div>
+    <section class="sheet howtocite" aria-label="How to cite"><div class="strip"><h2>How to cite</h2></div><div id="howtocite-body"></div></section>
+  </section>
+</main>
+<script src="data/diary.js?v=1797956036"></script>
+<script src="data/names.js?v=1797956036"></script>
+<script src="data/fits.js?v=1797956036"></script>
+<script src="assets/lib.js?v=1797956036"></script>
+<script src="assets/story.js?v=1797956036"></script>
+<script src="chapters/c01.js?v=1797956036"></script>
+<script src="chapters/c02.js?v=1797956036"></script>
+<script src="chapters/c03.js?v=1797956036"></script>
+<script src="chapters/c04.js?v=1797956036"></script>
+<script src="chapters/c05.js?v=1797956036"></script>
+<script src="chapters/chat-part1.js?v=1797956036"></script>
+<script src="chapters/recap.js?v=1797956036"></script>
+<script src="deep/s02.js?v=1797956036"></script>
+<script src="deep/s07.js?v=1797956036"></script>
+<script src="deep/s08.js?v=1797956036"></script>
+<script src="deep/s09.js?v=1797956036"></script>
+<script src="deep/s10.js?v=1797956036"></script>
+<script src="deep/s11.js?v=1797956036"></script>
+<script src="deep/s28.js?v=1797956036"></script>
+<script src="assets/cite.js?v=1797956036"></script>
+<script src="assets/nav.js?v=1797956036"></script>
+</body>
+</html>

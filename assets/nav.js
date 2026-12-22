@@ -87,7 +87,7 @@
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     window.addEventListener('resize', upd); upd();
-  } else { setCurrent('play'); }
+  } else if (page !== 'guide') { setCurrent('play'); }
 
   function close(focus) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); bt.textContent = 'Menu'; if (focus) btn.focus(); }
   btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); bt.textContent = o ? 'Close' : 'Menu'; });
