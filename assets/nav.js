@@ -65,7 +65,7 @@
   fitBar.addEventListener('pointerenter', function () { if (face.classList.contains('win')) { face.classList.remove('win'); void face.getBoundingClientRect(); setTimeout(function () { face.classList.add('win'); }, 260); } });
   var btn = h('button', { 'class': 'menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'nav' }, bar); h('i', { 'aria-hidden': 'true' }, btn); var bt = h('span', { text: 'Menu' }, btn);
   var nav = h('nav', { id: 'nav', 'aria-label': 'Sections' }, bar);
-  var items = [['model', 'Model', here('#model')], ['play', 'Play', base + 'play.html'], ['list', 'List', here('#list')]];
+  var items = [['model', 'Model', here('#model')], ['play', 'Play', base + 'play.html'], ['blog', 'Blog', base + 'blog/'], ['list', 'List', here('#list')]];
   var links = {};
   items.forEach(function (it) { var a = h('a', { href: it[2] }, nav); h('span', { text: it[1] }, a); links[it[0]] = a; });
   var el = h('div', { 'class': 'else' }, nav);
@@ -87,7 +87,7 @@
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     window.addEventListener('resize', upd); upd();
-  } else if (page !== 'guide') { setCurrent('play'); }
+  } else if (page !== 'guide') { setCurrent(page === 'blog' ? 'blog' : 'play'); }
 
   function close(focus) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); bt.textContent = 'Menu'; if (focus) btn.focus(); }
   btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); bt.textContent = o ? 'Close' : 'Menu'; });
