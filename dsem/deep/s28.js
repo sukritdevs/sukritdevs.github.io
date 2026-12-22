@@ -60,7 +60,7 @@ B.register('s28', function (host) {
   host.appendChild(B.el('h3', {}, 'Software'));
   host.appendChild(B.el('p', { html: 'The models in this guide were fitted with SEMpathy, which builds the model and calls the <code>mlts</code> R package for multilevel time-series models; <code>mlts</code> in turn samples with Stan. Credit for the estimation goes to the authors of <code>mlts</code> and to the Stan development team; please cite them alongside SEMpathy. The exact versions are recorded in the method log and the replication script that SEMpathy writes.' }));
 
-  var post = 'Bhatnagar, S., & Dhull, V. (2026). Within, between and over time: An interactive tutorial on dynamic structural equation modelling. Part 1: Carry-over, centring and latent means [Interactive tutorial]. https://sukritdevs.github.io/dsem/';
+  var post = 'Bhatnagar, S., & Dhull, V. (2026). Within, between and over time: An interactive tutorial on dynamic structural equation modelling. Part 1: Carry-over, centring and latent means [Interactive tutorial]. https://doi.org/10.5281/zenodo.25534705';
   var sem = 'Bhatnagar, S. (2026). SEMpathy (Version 4.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25495148';
   function citeBox(title, text, html) {
     var msg = B.el('span', { class: 'cmsg', 'aria-live': 'polite' });
@@ -72,7 +72,7 @@ B.register('s28', function (host) {
     return B.el('div', { class: 'citebox' }, [B.el('h3', {}, title), B.el('p', { html: html }), B.el('div', {}, [b, msg])]);
   }
   var cb = document.getElementById('howtocite-body') || host;
-  cb.appendChild(citeBox('Part 1', post, 'Bhatnagar, S., &amp; Dhull, V. (2026). <i>Within, between and over time: An interactive tutorial on dynamic structural equation modelling. Part 1: Carry-over, centring and latent means</i> [Interactive tutorial]. <a href="https://sukritdevs.github.io/dsem/">https://sukritdevs.github.io/dsem/</a>'));
+  cb.appendChild(citeBox('Part 1', post, 'Bhatnagar, S., &amp; Dhull, V. (2026). <i>Within, between and over time: An interactive tutorial on dynamic structural equation modelling. Part 1: Carry-over, centring and latent means</i> [Interactive tutorial]. <a href="https://doi.org/10.5281/zenodo.25534705">https://doi.org/10.5281/zenodo.25534705</a>'));
   cb.appendChild(B.el('div', { class: 'citebox soon' }, [B.el('h3', {}, ['Part 2 ', B.el('span', { class: 'soonpill' }, 'Coming soon')]), B.el('p', {}, 'The citation for Part 2 will appear here when it is published.')]));
   cb.appendChild(citeBox('SEMpathy', sem, 'Bhatnagar, S. (2026). <i>SEMpathy</i> (Version 4.0.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25495148">https://doi.org/10.5281/zenodo.25495148</a>'));
   cb.appendChild(B.el('p', { class: 'cap', html: 'The SEMpathy DOI is the concept DOI, which always points to the latest version; cite the version you used. Source code: <a href="https://github.com/sukritdevs/SEMpathy">github.com/sukritdevs/SEMpathy</a>.' }));

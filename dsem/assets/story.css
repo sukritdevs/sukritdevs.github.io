@@ -214,3 +214,11 @@ header.bar .soon-nav{font-weight:700;color:var(--soft)}
 .hero .acad{margin:-2px 0 18px;max-width:46ch;font-size:clamp(17px,1.9vw,21px);line-height:1.3;font-stretch:92%;color:var(--ink)}
 .hero .acad b{font-weight:800}
 .hero .acad span{display:block;margin-top:4px;font-weight:600;color:var(--soft)}
+/* DOI badge, matching the portfolio's */
+.hero .doirow{margin:0 0 22px}
+a.doi{display:inline-flex;align-items:stretch;border:2px solid #12141C;font-family:'PhiFix','Red Hat Mono',monospace;font-size:12.5px;line-height:1;text-decoration:none;color:#12141C;min-height:28px;box-shadow:3px 3px 0 #12141C}
+a.doi span{display:inline-flex;align-items:center;padding:5px 8px}
+a.doi span:first-child{background:#12141C;color:#F8F9FC;font-weight:500;letter-spacing:.04em}
+a.doi span:last-child{background:#F8F9FC}
+a.doi:hover span:last-child,a.doi:focus-visible span:last-child{background:#FFE14A}
+a.doi:focus-visible{outline:3px solid #12141C;outline-offset:2px}
